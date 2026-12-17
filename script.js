@@ -87,7 +87,10 @@ async function getCurrency() {
                 let currencyHTML = "";
 
                 Object.keys(item).forEach(key => {
-                    if (key.endsWith("_in")) {
+                    if (
+                        key.endsWith("_in") &&
+                        key.split("_").length === 2
+                    ) {
                         let code = key.replace("_in", "");
                         let buy = item[key];
                         let sell = item[code + "_out"];
@@ -97,8 +100,11 @@ async function getCurrency() {
                             buy !== null &&
                             sell !== null &&
                             buy !== "" &&
-                            sell !== ""
-                        ) {
+                            sell !== "" &&
+                             Number(buy) !== 0 &&
+                              Number(sell) !== 0
+                        ) 
+                        {
                             currencyHTML += `
                                 <p>
                                     ${code}: покупка - ${buy},
